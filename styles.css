@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+body::before, body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><g id="bouquet"><path fill="%23006400" d="M250 350 C250 450 250 500 250 500 C240 480 235 450 235 350 Z" /><g id="flower1"><path fill="%23FFD700" d="M220 320 C230 290 240 280 270 270 C240 260 230 250 220 220 C210 250 200 260 170 270 C200 280 210 290 220 320" /><circle fill="%23FFA500" cx="220" cy="270" r="10" /></g><g id="flower2"><path fill="%23FFD700" d="M250 300 C260 270 270 260 300 250 C270 240 260 230 250 200 C240 230 230 240 200 250 C230 260 240 270 250 300" /><circle fill="%23FFA500" cx="250" cy="250" r="10" /></g><g id="flower3"><path fill="%23FFD700" d="M280 320 C290 290 300 280 330 270 C300 260 290 250 280 220 C270 250 260 260 230 270 C260 280 270 290 280 320" /><circle fill="%23FFA500" cx="280" cy="270" r="10" /></g><g id="flower4"><path fill="%23FFD700" d="M200 350 C210 320 220 310 250 300 C220 290 210 280 200 250 C190 280 180 290 150 300 C180 310 190 320 200 350" /><circle fill="%23FFA500" cx="200" cy="300" r="10" /></g><g id="flower5"><path fill="%23FFD700" d="M300 350 C310 320 320 310 350 300 C320 290 310 280 300 250 C290 280 280 290 250 300 C280 310 290 320 300 350" /><circle fill="%23FFA500" cx="300" cy="300" r="10" /></g></g></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+body::before {
+    bottom: 0;
+    right: 0;
+}
+
+body::after {
+    bottom: 0;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.pulse-button {
+    position: absolute;
+    z-index: 10;
+    width: 200px;
+    height: 60px;
+    border: none;
+    border-radius: 30px;
+    background-color: #FFD700;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 1.5s infinite;
+}
+
+.pulse-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+#flowerContainer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+    z-index: 5;
+}
+
+.flower {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FFD700" d="M50 0 C60 30 70 40 100 50 C70 60 60 70 50 100 C40 70 30 60 0 50 C30 40 40 30 50 0"/><circle fill="%23FFA500" cx="50" cy="50" r="15"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(calc(100vh + 50px)) rotate(360deg);
+        opacity: 0.7;
+    }
+}
+
+.message-container {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards 1s;
+}
+
+.message {
+    font-size: 3rem;
+    color: #FF4500;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .pulse-button {
+        width: 150px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .message {
+        font-size: 2rem;
+        padding: 15px;
+    }
+    
+    body::before, body::after {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pulse-button {
+        width: 120px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .message {
+        font-size: 1.5rem;
+        padding: 10px;
+    }
+    
+    body::before, body::after {
+        width: 150px;
+        height: 150px;
+    }
+}
